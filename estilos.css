@@ -1,0 +1,74 @@
+* { box-sizing: border-box; } /* Cuenta bordes dentro del tamaño de cada elemento. */
+body { /* Da formato general a la página. */
+    min-height: 100vh; /* Permite que la página ocupe toda la pantalla. */
+    margin: 0; /* Quita el margen predeterminado del navegador. */
+    padding: 24px 12px 64px; /* Deja espacio alrededor del contenido. */
+    display: flex; /* Activa la distribución flexible. */
+    align-items: center; /* Centra el quiz verticalmente. */
+    justify-content: center; /* Centra el quiz horizontalmente. */
+    background: #dceef5; /* Usa un fondo azul claro sencillo. */
+    color: #243b45; /* Define el color principal del texto. */
+    font-family: Arial, sans-serif; /* Usa una tipografía común. */
+} /* Termina el estilo general. */
+.quiz-container { /* Dibuja la caja principal del juego. */
+    width: min(620px, 100%); /* Limita el ancho y permite que se adapte. */
+    padding: 28px; /* Deja espacio dentro de la caja. */
+    border: 1px solid #9bbdc9; /* Añade un borde sencillo. */
+    border-radius: 8px; /* Redondea un poco las esquinas. */
+    background: #fff; /* Mantiene el fondo blanco. */
+} /* Termina la caja del quiz. */
+h1 { margin: 0 0 10px; color: #176b8a; text-align: center; } /* Da formato simple al título. */
+.quiz-container header p { margin: 0 0 24px; text-align: center; } /* Acomoda la descripción. */
+[hidden] { display: none !important; } /* Oculta las pantallas que no se están usando. */
+.water-progress { display: flex; align-items: center; justify-content: center; gap: 12px; height: 72px; } /* Alinea las gotas decorativas. */
+.water-drop { width: 28px; height: 28px; border-radius: 50%; background: #68b7d1; } /* Dibuja gotas simples. */
+.water-drop:nth-child(2) { width: 38px; height: 38px; } /* Hace más grande la gota del centro. */
+.water-drop:nth-child(3) { width: 22px; height: 22px; } /* Hace más pequeña la última gota. */
+button { /* Da un estilo básico a los botones. */
+    min-height: 40px; /* Facilita pulsar los botones. */
+    margin-top: 16px; /* Separa los botones del contenido anterior. */
+    padding: 9px 16px; /* Deja espacio alrededor del texto. */
+    border: 1px solid #176b8a; /* Dibuja un borde azul. */
+    border-radius: 5px; /* Redondea ligeramente el botón. */
+    background: #247fa0; /* Usa un color azul sólido. */
+    color: #fff; /* Hace visible el texto sobre el fondo azul. */
+    font: inherit; /* Usa la misma letra que el resto de la página. */
+    cursor: pointer; /* Indica que el botón se puede pulsar. */
+} /* Termina el estilo de los botones. */
+button:hover { background: #176b8a; } /* Oscurece el botón al pasar el cursor. */
+button:disabled { cursor: not-allowed; opacity: .6; } /* Indica que el botón está desactivado. */
+#question { margin: 0 0 16px; font-size: 1.25rem; } /* Separa y dimensiona la pregunta. */
+#options { display: grid; gap: 10px; } /* Apila las respuestas. */
+.option { display: flex; align-items: center; gap: 8px; padding: 12px; border: 1px solid #b6cbd2; border-radius: 5px; cursor: pointer; } /* Dibuja cada respuesta como una caja simple. */
+.option:hover { background: #edf7fa; } /* Aclara la respuesta al pasar el cursor. */
+input[type="radio"] { accent-color: #247fa0; } /* Colorea los botones de selección. */
+.quiz-meta { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px; color: #42626e; font-size: .9rem; } /* Alinea el número de pregunta y el puntaje. */
+.progress-track { height: 8px; margin-bottom: 20px; overflow: hidden; border-radius: 4px; background: #e2e8ea; } /* Dibuja el fondo de la barra de avance. */
+.progress-bar { width: 10%; height: 100%; background: #4a9bb5; transition: width .2s; } /* Muestra el avance de la partida. */
+.quiz-actions { display: flex; gap: 10px; } /* Coloca los botones de navegación juntos. */
+.quiz-actions button { flex: 1; } /* Da el mismo ancho a ambos botones. */
+#backButton { background: #6d8b96; border-color: #607e89; } /* Distingue el botón para regresar. */
+#resultContainer { text-align: center; } /* Centra el resultado final. */
+.result-icon { margin: 8px auto; font-size: 2rem; } /* Muestra el símbolo de agua sin adornos extra. */
+#resultContainer h2 { margin: 8px 0; color: #176b8a; } /* Colorea el encabezado del resultado. */
+#score { font-weight: bold; } /* Resalta la cantidad de aciertos. */
+#answerReview { margin-top: 20px; text-align: left; } /* Alinea la revisión de errores a la izquierda. */
+#answerReview ol { padding-left: 24px; } /* Deja espacio para los números de la lista. */
+#answerReview li { margin-bottom: 12px; padding: 10px; border: 1px solid #b6cbd2; border-radius: 5px; background: #f5fafb; } /* Separa visualmente cada error. */
+#answerReview p { margin: 4px 0; } /* Compacta el texto de cada respuesta. */
+#infoButton { position: fixed; right: 12px; bottom: 12px; margin: 0; } /* Coloca el botón de ayuda en una esquina. */
+#infoDialog { width: min(500px, calc(100% - 24px)); max-height: 90vh; padding: 20px; border: 1px solid #9bbdc9; border-radius: 8px; } /* Da formato básico a las instrucciones. */
+#infoDialog::backdrop { background: #0006; } /* Oscurece el fondo cuando se abren las instrucciones. */
+.dialog-content h2, .dialog-content h3 { color: #176b8a; } /* Colorea los títulos de las instrucciones. */
+.dialog-content p, .dialog-content li { line-height: 1.5; } /* Hace más fácil leer las instrucciones. */
+.dialog-close { float: right; min-height: 32px; margin: 0; padding: 4px 10px; } /* Coloca el botón para cerrar. */
+#piedepagina { position: fixed; bottom: 12px; left: 12px; color: #42626e; font-size: .8rem; } /* Fija los créditos en la parte baja. */
+@media (max-width: 520px) { /* Ajusta los tamaños para móviles. */
+    body { align-items: flex-start; padding: 16px 10px 64px; } /* Coloca la caja arriba en pantallas pequeñas. */
+    .quiz-container { padding: 20px 16px; } /* Reduce el espacio interior. */
+    #piedepagina { right: 12px; max-width: 55%; font-size: .7rem; } /* Mantiene el crédito dentro de la pantalla. */
+    #infoButton { bottom: 44px; } /* Evita que el botón de ayuda tape los créditos. */
+} /* Termina los ajustes para móviles. */
+@media (prefers-reduced-motion: reduce) { /* Respeta la preferencia de movimiento reducido. */
+    * { transition: none !important; } /* Desactiva las transiciones. */
+} /* Termina la regla de accesibilidad. */

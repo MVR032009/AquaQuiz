@@ -1,0 +1,66 @@
+<!DOCTYPE html> <!-- Declara que el documento usa HTML5. -->
+<html lang="es"> <!-- Indica que el contenido está en español. -->
+<head> <!-- Inicia la configuración de la página. -->
+    <meta charset="UTF-8"> <!-- Permite mostrar acentos y caracteres especiales. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Adapta la página a móviles. -->
+    <meta name="theme-color" content="#55c8ef"> <!-- Define el color de la barra del navegador. -->
+    <title>AquaQuiz | Cuidado del agua</title> <!-- Define el título de la pestaña. -->
+    <link rel="stylesheet" href="estilos.css"> <!-- Carga los estilos del quiz. -->
+</head> <!-- Termina la configuración. -->
+<body> <!-- Inicia el contenido visible. -->
+    <main class="quiz-container" aria-live="polite"> <!-- Contiene las pantallas del quiz. -->
+        <header> <!-- Muestra el título y la descripción. -->
+            <h1>AquaQuiz</h1> <!-- Nombre del juego. -->
+            <p>Responde las preguntas y descubre cuánto sabes sobre el cuidado del agua.</p> <!-- Explica el propósito del juego. -->
+        </header> <!-- Termina el encabezado. -->
+        <section id="startScreen"> <!-- Pantalla inicial del quiz. -->
+            <div class="water-progress" aria-hidden="true"> <!-- Adorno con forma de gotas. -->
+                <span class="water-drop"></span> <!-- Primera gota decorativa. -->
+                <span class="water-drop"></span> <!-- Segunda gota decorativa. -->
+                <span class="water-drop"></span> <!-- Tercera gota decorativa. -->
+            </div> <!-- Termina el adorno. -->
+            <button type="button" id="startButton">Comenzar quiz</button> <!-- Inicia una partida. -->
+        </section> <!-- Termina la pantalla inicial. -->
+        <section id="questionScreen" hidden> <!-- Pantalla donde se responden preguntas. -->
+            <div class="quiz-meta"> <!-- Muestra el número de la pregunta. -->
+                <span id="questionNumber">Pregunta 1 de 10</span> <!-- Número de la pregunta actual. -->
+            </div> <!-- Termina los datos del avance. -->
+            <div class="progress-track" aria-hidden="true"> <!-- Fondo de la barra de progreso. -->
+                <div class="progress-bar" id="progressBar"></div> <!-- Progreso de la partida. -->
+            </div> <!-- Termina la barra de progreso. -->
+            <h2 id="question"></h2> <!-- Aquí se muestra la pregunta actual. -->
+            <div id="options" role="radiogroup" aria-labelledby="question"></div> <!-- Aquí aparecen las respuestas. -->
+            <div class="quiz-actions"> <!-- Agrupa los botones de navegación. -->
+                <button type="button" id="backButton">Atrás</button> <!-- Regresa a la pregunta anterior. -->
+                <button type="button" id="nextButton" disabled>Siguiente</button> <!-- Guarda la respuesta y avanza. -->
+            </div> <!-- Termina la navegación. -->
+        </section> <!-- Termina la pantalla de preguntas. -->
+        <section id="resultContainer" hidden> <!-- Pantalla final con el resultado. -->
+            <div class="result-icon" aria-hidden="true">&#128167;</div> <!-- Muestra un símbolo de agua. -->
+            <h2 id="resultTitle">Tu resultado</h2> <!-- Muestra el título del resultado. -->
+            <p id="score">0 de 10 respuestas correctas</p> <!-- Muestra la cantidad de aciertos. -->
+            <p id="resultMessage"></p> <!-- Muestra un mensaje según el puntaje. -->
+            <div id="answerReview" aria-live="polite"></div> <!-- Muestra las preguntas que se respondieron mal. -->
+            <button type="button" id="restartButton">Jugar otra vez</button> <!-- Inicia una nueva partida. -->
+        </section> <!-- Termina la pantalla de resultados. -->
+    </main> <!-- Termina el contenido principal. -->
+    <button type="button" id="infoButton" aria-haspopup="dialog">¿Cómo se juega?</button> <!-- Abre las instrucciones. -->
+    <dialog id="infoDialog" aria-labelledby="infoTitle"> <!-- Ventana emergente con información del juego. -->
+        <div class="dialog-content"> <!-- Agrupa el texto de la ventana. -->
+            <button type="button" class="dialog-close" id="closeInfoButton" aria-label="Cerrar información">&times;</button> <!-- Cierra la ventana. -->
+            <span class="dialog-icon" aria-hidden="true">&#128167;</span> <!-- Decora las instrucciones con una gota. -->
+            <h2 id="infoTitle">¿Qué busca AquaQuiz?</h2> <!-- Explica el objetivo del juego. -->
+            <p>Queremos que aprendas formas sencillas de cuidar el agua en casa y en la naturaleza.</p> <!-- Describe el objetivo educativo con palabras simples. -->
+            <h3>Cómo se juega</h3> <!-- Inicia las instrucciones. -->
+            <ul> <!-- Enumera los pasos para jugar. -->
+                <li>Pulsa <strong>Comenzar quiz</strong>.</li> <!-- Indica cómo iniciar. -->
+                <li>Responde las 10 preguntas eligiendo una opción.</li> <!-- Explica cómo contestar. -->
+                <li>Usa <strong>Siguiente</strong> para avanzar y <strong>Atrás</strong> para corregir.</li> <!-- Explica la navegación. -->
+                <li>Al terminar podrás ver tu puntaje y el nivel de tus conocimientos.</li> <!-- Explica el resultado final. -->
+            </ul> <!-- Termina las instrucciones. -->
+        </div> <!-- Termina el contenido de la ventana. -->
+    </dialog> <!-- Termina la ventana emergente. -->
+    <footer id="piedepagina">&copy; Miguel Valdez Reyes 2026 - Todos los derechos reservados</footer> <!-- Muestra los créditos. -->
+    <script src="script.js"></script> <!-- Carga el funcionamiento del quiz. -->
+</body> <!-- Termina el contenido visible. -->
+</html> <!-- Termina el documento HTML. -->
